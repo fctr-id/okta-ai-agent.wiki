@@ -1,5 +1,5 @@
 <div align="center">
-<img src="https://fctr.io/images/logo.svg" width="96">
+<a href="https://fctr.io"><img src="https://fctr.io/images/logo.svg" width="96"></a>
 </div>
 
 AI Agent for Okta
