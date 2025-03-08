@@ -12,29 +12,19 @@ Key Features
 ------------
 
 *   **Multiple AI Provider Support**
-    
     *   Google Vertex AI (Gemini 1.5 Pro)
-        
     *   OpenAI (GPT-4)
-        
     *   Azure OpenAI (GPT-4)
-        
     *   Ollama (Local deployment)
-        
     *   OpenAI-Compatible APIs
         
 *   **Fast Data Synchronization**
-    
     *   Parallel data fetching for quick synchronization
-        
     *   Local SQLite storage for rapid query responses
         
 *   **Data Transparency**
-    
     *   Full visibility into stored data
-        
-    *   Includes Users, Groups, Applications, Factors, and Policies
-        
+    *   Includes Users, Groups, Applications, Factors, and Policies  
     *   Inspect data using standard SQLite Browser
         
 
@@ -42,25 +32,17 @@ Security-First Approach
 -----------------------
 
 *   **Local Data Storage**
-    
-    *   Your Okta data never leaves your machine
-        
+    *   Your Okta data never leaves your machine   
     *   All data stored locally in SQLite database
         
 *   **API Control**
-    
     *   You control the Okta API token
-        
     *   Full control over permissions and network restrictions
         
 *   **Data Privacy**
-    
     *   Only queries sent to AI providers
-        
     *   No user data transmitted
-        
     *   No organizational data shared
-        
     *   No synced database contents sent
         
 
@@ -68,11 +50,8 @@ Getting Started
 ---------------
 
 *   Installation Guide
-    
 *   Configuration
-    
 *   Example Queries
-    
 *   FAQ
     
 
@@ -80,9 +59,7 @@ Roadmap
 -------
 
 *   Real-time data integration
-    
 *   Event analytics for System Logs
-    
 *   Managed changes with approval workflows
     
 
