@@ -3,9 +3,8 @@
 </div>
 
 ## AI Agent for Okta
-======================
 
-> Open-source AI-powered natural language interface for Okta management
+ Open-source AI-powered natural language interface for Okta management
 
 ### Overview
 --------
