@@ -2,17 +2,17 @@
 <a href="https://fctr.io"><img src="https://fctr.io/images/logo.svg" width="96"></a>
 </div>
 
-### AI Agent for Okta
+## ### AI Agent for Okta
 ======================
 
 > Open-source AI-powered natural language interface for Okta management
 
-Overview
+### Overview
 --------
 
 FCTR AI Agent enables Okta administrators, IAM managers, IT GRC teams, and audit teams to interact with their Okta tenant using natural language queries. This tool simplifies complex Okta management tasks by allowing you to ask questions in plain English and receive structured data responses.
 
-Key Features
+### Key Features
 ------------
 
 *   **Multiple AI Provider Support**
@@ -32,7 +32,7 @@ Key Features
     *   Inspect data using standard SQLite Browser
         
 
-Security-First Approach
+### Security-First Approach
 -----------------------
 
 *   **Local Data Storage**
@@ -50,14 +50,6 @@ Security-First Approach
     *   No synced database contents sent
         
 
-Getting Started
----------------
-
-*   Installation Guide
-*   Configuration
-*   Example Queries
-*   FAQ
-    
 
 Roadmap
 -------
