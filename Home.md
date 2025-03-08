@@ -1,6 +1,4 @@
-![logo](https://fctr.io/images/logo.svg)
-
-FCTR AI Agent for Okta
+![Fctr Logo](https://fctr.io/images/logo.svg)AI Agent for Okta
 ======================
 
 > Open-source AI-powered natural language interface for Okta management
