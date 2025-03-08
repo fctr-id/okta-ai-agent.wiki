@@ -1,5 +1,5 @@
-![Fctr Logo](https://fctr.io/images/logo.svg)
-<img src="https://fctr.io/images/logo.svg" width="48">
+<img src="https://fctr.io/images/logo.svg" width="96">
+
 AI Agent for Okta
 ======================
 
