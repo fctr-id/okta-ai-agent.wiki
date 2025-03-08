@@ -1,3 +1,7 @@
+<div align="center">
+<a href="https://fctr.io"><img src="https://fctr.io/images/logo.svg" width="96"></a>
+</div>
+
 # Okta AI Agent Installation Guide
 
 This wiki provides comprehensive instructions for installing, configuring, and using the Okta AI Agent.
