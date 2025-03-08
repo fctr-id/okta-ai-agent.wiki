@@ -2,7 +2,7 @@
 <a href="https://fctr.io"><img src="https://fctr.io/images/logo.svg" width="96"></a>
 </div>
 
-## ### AI Agent for Okta
+## AI Agent for Okta
 ======================
 
 > Open-source AI-powered natural language interface for Okta management
