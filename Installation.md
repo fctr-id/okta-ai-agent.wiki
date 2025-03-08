@@ -77,7 +77,7 @@ Edit the `.env` file with your settings:
 ```ini
 # 🔐 Okta Configuration
 OKTA_CLIENT_ORGURL=https://your-dev-instance.okta.com
-OKTA_CLIENT_TOKEN=your-okta-api-token
+OKTA_API_TOKEN=your-okta-api-token
 
 # 🧠 AI Settings
 AI_PROVIDER=vertex_ai
