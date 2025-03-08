@@ -1,4 +1,4 @@
-![logo] ([URL](https://fctr.io/images/logo.svg))
+![logo]([URL](https://fctr.io/images/logo.svg)
 
 FCTR AI Agent for Okta
 ======================
