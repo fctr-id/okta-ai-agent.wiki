@@ -105,7 +105,7 @@ cd scripts
 python start_server.py
 ```
 
-📱 **Access the web interface at: http://localhost:8001**
+📱 **Access the web interface at: https://localhost:8001**
 
 The web interface allows you to:
 - Submit queries through an intuitive chat interface
@@ -162,7 +162,7 @@ docker run -d \
 ```
 
 #### 4. Access the Application
-- **Web Interface:** http://localhost:8001
+- **Web Interface:** https://localhost:8001
 - **View Logs:** `docker logs -f okta-ai-agent`
 - **Sync Data:** `docker exec okta-ai-agent python Fetch_Okta_Data.py`
 
