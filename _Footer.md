@@ -1,2 +1,2 @@
   
-**Copyright** © 2025 Fctr Identity. Licensed under [MIT License](https://github.com/fctr-id/okta-ai-agent/blob/main/LICENSE)
+**Copyright** © 2025 Fctr Identity. Licensed under [Apache License 2.0](https://github.com/fctr-id/okta-ai-agent/blob/main/LICENSE)
