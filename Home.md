@@ -1,4 +1,6 @@
+<div align="center">
 <img src="https://fctr.io/images/logo.svg" width="96">
+</div>
 
 AI Agent for Okta
 ======================
