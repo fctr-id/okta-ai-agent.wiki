@@ -63,16 +63,4 @@ Roadmap
 *   Managed changes with approval workflows
     
 
-Community & Support
--------------------
-
-*   [GitHub Repository](vscode-file://vscode-app/c:/Users/Dharanidhar/AppData/Local/Programs/Microsoft VS Code/resources/app/out/vs/code/electron-sandbox/workbench/workbench.html)
-    
-*   [Report Issues](vscode-file://vscode-app/c:/Users/Dharanidhar/AppData/Local/Programs/Microsoft VS Code/resources/app/out/vs/code/electron-sandbox/workbench/workbench.html)
-    
-*   [Feature Requests](vscode-file://vscode-app/c:/Users/Dharanidhar/AppData/Local/Programs/Microsoft VS Code/resources/app/out/vs/code/electron-sandbox/workbench/workbench.html)
-    
-*   Contact: [info@fctr.io](vscode-file://vscode-app/c:/Users/Dharanidhar/AppData/Local/Programs/Microsoft VS Code/resources/app/out/vs/code/electron-sandbox/workbench/workbench.html)
-    
-
 _FCTR AI Agent is currently in BETA. Last updated: March 2025._
