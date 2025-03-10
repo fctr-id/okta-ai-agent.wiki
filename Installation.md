@@ -89,7 +89,7 @@ VERTEX_AI_REASONING_MODEL=gemini-1.5-pro
 VERTEX_AI_CODING_MODEL=gemini-1.5-pro
 ```
 
-## 🚀 Execute BUILD for the frontend files
+## Execute BUILD for the frontend files
 
 ```bash
 cd src/frontend
