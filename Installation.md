@@ -89,6 +89,12 @@ VERTEX_AI_REASONING_MODEL=gemini-1.5-pro
 VERTEX_AI_CODING_MODEL=gemini-1.5-pro
 ```
 
+## 🚀 Execute BUILD for the frontend files
+
+```bash
+cd src/frontend
+npm run build
+```
 ## 🚀 Running the Agent
 
 After installation and configuration, you can run the Okta AI Agent in two different ways:
