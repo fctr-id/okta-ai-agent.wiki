@@ -1,4 +1,3 @@
-# 🚀 Tako: Supported Okta API Endpoints
 
 > **Comprehensive coverage of 107+ Okta GET API endpoints with intelligent multi-agent coordination**
 
@@ -11,7 +10,6 @@
 | **Total Endpoints** | 107+ |
 | **Entity Categories** | 25+ |
 | **HTTP Methods** | GET (Read-Only) |
-| **Security Coverage** | 100% |
 
 ---
 
