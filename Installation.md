@@ -2,14 +2,19 @@
 <a href="https://fctr.io"><img src="https://fctr.io/images/logo.svg" width="96"></a>
 </div>
 
-# Okta AI Agent Installation Guide
+# Tako AI Agent Installation Guide
 
-This wiki provides comprehensive instructions for installing, configuring, and using the Okta AI Agent.
+*Complete setup instructions for cloning and running Tako from source*
+
+**Version: 1.1-beta**
+
+> **ℹ️ Note:** This guide is for users who want to clone and run Tako from source. 
+> For the easiest setup experience, we recommend using our [Docker installation](#option-2-docker-installation) instead.
 
 ## Table of Contents
 - [Installation](#installation)
   - [Prerequisites](#prerequisites)
-  - [Option 1: Standard Installation](#option-1-standard-installation)
+  - [Option 1: Standard Installation (Clone from Source)](#option-1-standard-installation-clone-from-source)
   - [Option 2: Docker Installation](#option-2-docker-installation)
 - [Running the Agent](#running-the-agent)
   - [Web Interface](#web-interface)
@@ -23,40 +28,43 @@ This wiki provides comprehensive instructions for installing, configuring, and u
 
 Before you begin installation, ensure you have the following:
 
-* **Python 3.12+** - The agent requires Python 3.12 or newer
-* **Okta tenant with admin access** - You'll need superadmin privileges to generate an API token
-* **Access to an AI provider** - You'll need at least one of the following:
-  * Google Vertex AI 
-  * OpenAI 
-  * Azure OpenAI 
-  * Local Ollama 
-  * OpenAI-compatible providers (Fireworks AI, openrouter ..etc)
+* 🐍 **Python 3.12+** - Tako requires Python 3.12 or newer
+* 🏢 **Okta tenant with admin access** - You'll need superadmin privileges to generate an API token
+* 🤖 **Access to an AI provider** - You'll need at least one of the following:
+  * Google Vertex AI
+  * OpenAI
+  * Azure OpenAI
+  * Anthropic Claude
+  * AWS Bedrock
+  * Local Ollama
+  * OpenAI-compatible providers (Fireworks AI, OpenRouter, etc.)
+* 📦 **Node.js 18+** - Required for building the frontend interface
 
-### Option 1: Standard Installation
+### Option 1: Standard Installation (Clone from Source)
 
-If you prefer to run the application directly on your system:
+If you prefer to run Tako directly from source code:
 
-#### 1. Clone the Repository
+#### 📂 Step 1: Clone the Repository
 ```bash
 git clone https://github.com/fctr-id/okta-ai-agent
 cd okta-ai-agent
 ```
 
-#### 2. Set Up Python Virtual Environment
+#### 🐍 Step 2: Set Up Python Virtual Environment
 
-**Windows**
+**Windows (PowerShell)**
 ```batch
 # Create virtual environment
 python -m venv venv
 
 # Activate virtual environment
-.\venv\Scripts\activate
+.\venv\Scripts\Activate.ps1
 
 # Install requirements
 pip install -r requirements.txt
 ```
 
-**Linux/MacOS**
+**Linux/macOS**
 ```bash
 # Create virtual environment
 python3 -m venv venv
@@ -68,7 +76,7 @@ source venv/bin/activate
 pip install -r requirements.txt
 ```
 
-#### 3. Configure Your Environment
+#### ⚙️ Step 3: Configure Your Environment
 ```bash
 cp .env.sample .env
 ```
@@ -83,25 +91,30 @@ OKTA_API_TOKEN=your-okta-api-token
 AI_PROVIDER=vertex_ai
 USE_PRE_REASONING=True
 
-# 🌐 Vertex AI Configuration
+# 🌐 Vertex AI Configuration (example)
 VERTEX_AI_SERVICE_ACCOUNT_FILE=path/to/service-account.json
 VERTEX_AI_REASONING_MODEL=gemini-1.5-pro
 VERTEX_AI_CODING_MODEL=gemini-1.5-pro
+
+# 🔧 API Rate Limiting (adjust based on your Okta tenant)
+OKTA_CONCURRENT_LIMIT=45
 ```
 
-## Execute BUILD for the frontend files
-
+#### 🏗️ Step 4: Build the Frontend
 ```bash
 cd src/frontend
+npm install
 npm run build
+cd ../..
 ```
+
 ## 🚀 Running the Agent
 
-After installation and configuration, you can run the Okta AI Agent in two different ways:
+After installation and configuration, you can run Tako in different ways:
 
-### 🌐 Web Interface
+### 🌐 Web Interface (Recommended)
 
-The web interface provides a user-friendly way to interact with the agent through your browser.
+The web interface provides Tako's unified multi-agent experience through your browser.
 
 ```bash
 # Navigate to the scripts directory
@@ -111,39 +124,43 @@ cd scripts
 python start_server.py
 ```
 
-📱 **Access the web interface at: https://localhost:8001**
+🌐 **Access the web interface at:** https://localhost:8001
 
 The web interface allows you to:
-- Submit queries through an intuitive chat interface
-- View results in formatted tables
-- Export data to various formats
-- Visualize Okta relationships
+- 💬 Submit queries through an intuitive chat interface
+- 📊 View results in formatted tables with intelligent data source indicators
+- 📤 Export data to various formats
+- 🔄 Experience real-time API querying and database hybrid mode
+- 🎯 See Tako's multi-agent orchestration in action
 
-### 💻 Command-Line Interface
+### 💻 Command-Line Interface (Legacy Mode)
 
-The CLI is perfect for quick queries and automation scripts.
+> ⚠️ **Note:** CLI mode provides basic functionality but doesn't include the advanced multi-agent orchestration available in the web interface.
 
 ```bash
-# First, sync your Okta data
-python Fetch_Okta_Data.py
+# First, sync your Okta data (optional - Tako can work in API-only mode)
+cd scripts
+python fetch_data.py
 
 # Then start the CLI agent
-python Okta_AI_Agent.py
+python Okta_Realtime_Agent.py
 ```
 
 You'll see a prompt where you can type natural language queries about your Okta environment.
 
 ### Option 2: Docker Installation
 
-If you prefer to run the application in Docker:
+🐳 **Recommended:** For the easiest setup experience, use our Docker installation from the main README.md
 
-#### 1. Create Required Directories
+If you prefer to run Tako in Docker:
+
+#### Step 1: Create Required Directories
 ```bash
 mkdir -p okta-ai-agent/data okta-ai-agent/logs okta-ai-agent/certs
 cd okta-ai-agent
 ```
 
-#### 2. Create and Configure .env File
+#### Step 2: Create and Configure .env File
 ```bash
 # Download the sample env file
 curl -o .env.sample https://raw.githubusercontent.com/fctr-id/okta-ai-agent/main/.env.sample
@@ -151,14 +168,12 @@ curl -o .env.sample https://raw.githubusercontent.com/fctr-id/okta-ai-agent/main
 # Create your own .env file
 cp .env.sample .env
 ```
-
 Edit the `.env` file with your settings.
 
-
-#### 3. Run with Docker
+#### Step 3: Run with Docker
 ```bash
 docker run -d \
-  --name okta-ai-agent \
+  --name tako-ai-agent \
   -p 8001:8001 \
   -v $(pwd)/.env:/app/.env \
   -v $(pwd)/data:/app/data \
@@ -167,48 +182,80 @@ docker run -d \
   fctr/okta-ai-agent:latest
 ```
 
-#### 4. Access the Application
+#### Step 4: Access the Application
 - **Web Interface:** https://localhost:8001
-- **View Logs:** `docker logs -f okta-ai-agent`
-- **Sync Data:** `docker exec okta-ai-agent python Fetch_Okta_Data.py`
+- **View Logs:** `docker logs -f tako-ai-agent`
+- **Sync Data:** `docker exec tako-ai-agent python scripts/fetch_data.py`
 
 ## Troubleshooting
 
 ### Common Issues
 
-#### Connection Errors
+#### 🔌 Connection Errors
 - Ensure your Okta API token is valid and has sufficient permissions
 - Check your internet connection
 - Verify the Okta URL is correct and accessible
+- Check the `OKTA_CONCURRENT_LIMIT` setting if you see rate limit errors
 
-#### AI Provider Issues
+#### 🤖 AI Provider Issues
 - Verify your API keys are correct and not expired
 - Check if you have sufficient quota/credits with your AI provider
 - For Ollama, ensure the service is running and models are properly loaded
+- Test your AI provider configuration with simple queries first
 
-#### Database Errors
-- Check for file permission issues with the SQLite database
+#### 💾 Database Errors
+- Check for file permission issues with the SQLite database in `sqlite_db/`
 - Ensure you have sufficient disk space
 - Try resetting the database if it becomes corrupted
+
+#### 🏗️ Frontend Build Issues
+- Ensure Node.js 18+ is installed
+- Clear npm cache: `npm cache clean --force`
+- Delete `node_modules` and run `npm install` again
+- Check for TypeScript compilation errors
 
 ### Logs
 
 Check the logs for detailed error information:
-- Log files are stored in the `logs` directory
+- Log files are stored in the `logs/` directory
 - Default log level is INFO
 - You can change log level in your `.env` file: `LOG_LEVEL=DEBUG`
+- Web server logs are shown in the terminal when running `python start_server.py`
 
 ## Community Examples
 
-Try these example queries to get started:
+Try these example queries to get started with Tako's multi-agent system:
 
-* 👥 "Who are my active users?"
-* 🎯 "Show me users in the 'Sales' application"
-* 📱 "List everyone with PUSH authentication"
-* 👤 "Find users without MFA"
-* 🔑 "Show expired API tokens"
-* 📊 "Count users by department"
-* 🔍 "Find users with access to Salesforce and Workday"
-* 🛑 "List deactivated users in the last 30 days"
+### 🎯 User Management Queries
+- 👥 "Who are my active users?"
+- 🎯 "Show me users in the 'Sales' application"
+- 👤 "Find users without MFA"
+- 📊 "Count users by department"
+- 🛑 "List deactivated users in the last 30 days"
 
-Want to contribute your own examples? Visit our [Community Query Repository](https://messy-heath-9e9.notion.site/19cc111b8adc80718a40e59d1c41b30f?v=19cc111b8adc8013b94e000ce7e23638&pvs=4).
+### 🔐 Security & Authentication
+- 📱 "List everyone with PUSH authentication"
+- 🔑 "Show expired API tokens"
+- 🔍 "Find users with access to Salesforce and Workday"
+- ⚠️ "Show users with privileged access"
+
+### 📈 Advanced Analytics
+- 📊 "Create a report of application usage by department"
+- 🔄 "Show me group membership overlaps"
+- 📅 "List users who haven't logged in for 90 days"
+- 🎯 "Find applications with no active users"
+
+💡 **Want to contribute your own examples?** 
+Visit our [Community Query Repository](https://messy-heath-9e9.notion.site/19cc111b8adc80718a40e59d1c41b30f?v=19cc111b8adc8013b94e000ce7e23638&pvs=4).
+
+---
+
+🎉 **You're All Set!**
+Tako is now ready to help you manage your Okta environment with advanced AI capabilities. 
+Start with simple queries and gradually explore more complex scenarios as you become familiar with Tako's multi-agent orchestration.
+
+---
+
+🌟 © 2025 Fctr. All rights reserved. Made with ❤️ for the Okta community.
+
+*Not affiliated with Okta, Inc.*
