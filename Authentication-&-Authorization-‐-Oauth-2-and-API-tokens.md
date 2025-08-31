@@ -1,40 +1,119 @@
-Tako v1.25 and above supports two types of token mechanisms
+# Authentication Setup Guide
 
-1. API Tokens
-2. Oauth2.0 Tokens
+Tako v1.25 and above supports two types of token mechanisms for secure authentication with Okta.
 
-Table of contents
-  API token Setup 
-  Oauth2.0 Setup 
+## Table of Contents
 
-API Token Setup
+- [Overview](#overview)
+- [API Token Setup](#api-token-setup)
+  - [Creating API Tokens](#creating-api-tokens)
+  - [Security Recommendations](#security-recommendations)
+  - [Custom Roles Configuration](#custom-roles-configuration)
+- [OAuth 2.0 Setup](#oauth-20-setup)
+- [Best Practices](#best-practices)
 
-1. Login to okta admin console with a read-only administrator account
-2. Navigate to Security -> API - Tokens -> Create token
+## Overview
 
-<img width="805" height="447" alt="image" src="https://github.com/user-attachments/assets/724a1688-4202-4f70-9c39-1bf490bdc14f" />
+**Authentication Methods:**
+1. **API Tokens** - Simple token-based authentication
+2. **OAuth 2.0 Tokens** - Modern OAuth 2.0 flow with enhanced security
 
-3. Give the token a name and ##**WE HIGHLY RECOMMEND**## you restrict it to an IP or zone
+---
 
-<img width="803" height="437" alt="image" src="https://github.com/user-attachments/assets/466bd36a-fd14-4380-b04b-d0f6522df449" />
+## API Token Setup
 
-Custom Roles
+### Creating API Tokens
 
-In case you need more permissions (for ex: listing okta admins) in addition to the read-only administrator role, you can create custom roles
+#### Step 1: Access Okta Admin Console
+1. Login to the Okta admin console with a **read-only administrator account**
+2. Navigate to **Security → API → Tokens**
+3. Click **Create Token**
 
-Navigate to Admin Console -> Security -> Administrators -> Roles -> create new role
+<img width="800" height="450" alt="Create API Token Interface" src="https://github.com/user-attachments/assets/724a1688-4202-4f70-9c39-1bf490bdc14f" />
 
-<img width="1103" height="497" alt="image" src="https://github.com/user-attachments/assets/378be975-4787-4c0a-84fd-a5c2d6015df1" />
+#### Step 2: Configure Token Security
+1. Give the token a descriptive name
+2. **⚠️ HIGHLY RECOMMENDED**: Restrict the token to a specific IP address or network zone for enhanced security
 
-Then select the necessary permissions and click "Save Role"
+<img width="800" height="450" alt="API Token Security Configuration" src="https://github.com/user-attachments/assets/466bd36a-fd14-4380-b04b-d0f6522df449" />
 
-<img width="673" height="588" alt="image" src="https://github.com/user-attachments/assets/28d632cb-3d2e-4aee-8d96-e5245c717a78" />
+### Security Recommendations
 
-Next, create a resource set and assign Identity and access management resources
+- ✅ Always use **IP restrictions** when possible
+- ✅ Use **network zones** to limit token access
+- ✅ Follow the **principle of least privilege**
+- ✅ Regularly rotate API tokens
+- ❌ Never embed tokens in client-side code
 
-<img width="736" height="434" alt="image" src="https://github.com/user-attachments/assets/e8fa67d7-f63d-4d61-9a51-b840d73237a0" />
+---
 
-Finally, assign both the custom role and resource set to the user/service account used to create the API token
-<img width="1067" height="457" alt="image" src="https://github.com/user-attachments/assets/f118ead3-17dc-4f26-bf55-c6eb7c7a7cf2" />
+## Custom Roles Configuration
 
+For scenarios requiring additional permissions beyond the read-only administrator role (e.g., listing Okta administrators), you can create custom roles.
 
+### Step 1: Create Custom Role
+1. Navigate to **Admin Console → Security → Administrators → Roles**
+2. Click **Create New Role**
+
+<img width="800" height="450" alt="Create Custom Role Interface" src="https://github.com/user-attachments/assets/378be975-4787-4c0a-84fd-a5c2d6015df1" />
+
+### Step 2: Configure Role Permissions
+1. Select the necessary permissions based on your requirements
+2. Click **Save Role** to finalize the configuration
+
+<img width="800" height="450" alt="Role Permissions Configuration" src="https://github.com/user-attachments/assets/28d632cb-3d2e-4aee-8d96-e5245c717a78" />
+
+### Step 3: Create Resource Set
+1. Create a resource set for **Identity and Access Management** resources
+2. Define the scope of resources this role can access
+
+<img width="800" height="450" alt="Resource Set Configuration" src="https://github.com/user-attachments/assets/e8fa67d7-f63d-4d61-9a51-b840d73237a0" />
+
+### Step 4: Assign Role and Resource Set
+Finally, assign both the custom role and resource set to the user or service account that will be used to create the API token.
+
+<img width="800" height="450" alt="Role and Resource Set Assignment" src="https://github.com/user-attachments/assets/f118ead3-17dc-4f26-bf55-c6eb7c7a7cf2" />
+
+---
+
+## OAuth 2.0 Setup
+
+> 📝 **Note**: OAuth 2.0 setup documentation is coming soon. This method provides enhanced security features including:
+> - Token refresh capabilities
+> - Granular scope-based permissions
+> - Better audit trail
+> - Industry-standard security practices
+
+---
+
+## Best Practices
+
+### Security Guidelines
+- 🔐 **Use OAuth 2.0** when possible for enhanced security
+- 🛡️ **Implement IP restrictions** for all API tokens
+- 🔄 **Rotate tokens regularly** (recommended: every 90 days)
+- 📊 **Monitor token usage** through audit logs
+- 🚫 **Revoke unused tokens** immediately
+
+### Administrative Considerations
+- 👥 Use **service accounts** for automated processes
+- 📋 Maintain an **inventory** of all active tokens
+- 🔍 Regular **access reviews** for custom roles
+- 📝 **Document** all custom role configurations
+
+### Troubleshooting
+- ❓ **Token not working?** Check IP restrictions and network zones
+- ❓ **Permission denied?** Verify custom role assignments
+- ❓ **Audit failures?** Confirm resource set configurations
+
+---
+
+## Related Documentation
+
+- [Okta API Documentation](https://developer.okta.com/docs/reference/)
+- [OAuth 2.0 Best Practices](https://tools.ietf.org/html/draft-ietf-oauth-security-topics)
+- [Okta Security Best Practices](https://help.okta.com/en/prod/Content/Topics/Security/Security.htm)
+
+---
+
+*Last updated: August 31, 2025*
