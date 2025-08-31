@@ -74,6 +74,15 @@ Finally, assign both the custom role and resource set to the user or service acc
 
 <img width="800" height="450" alt="Role and Resource Set Assignment" src="https://github.com/user-attachments/assets/f118ead3-17dc-4f26-bf55-c6eb7c7a7cf2" />
 
+
+API Token rate Limits:
+
+Set the appropriate rate limits. This is IMPORTANT because this decides the OKTA_CONCURRENT_VALUE limit in the configuration
+Refer to this table to see how the AP rate limit affects the CONCURRENT_LIMIT value:
+https://github.com/fctr-id/okta-ai-agent?tab=readme-ov-file#-optimal-api-settings-for-maximum-sync-speed-
+
+<img width="1078" height="632" alt="image" src="https://github.com/user-attachments/assets/f1c9c0f6-c4ad-413b-a16d-d092016493d6" />
+
 ---
 
 ## OAuth 2.0 Setup
