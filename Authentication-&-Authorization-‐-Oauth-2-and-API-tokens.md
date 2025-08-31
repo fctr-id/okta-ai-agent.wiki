@@ -18,3 +18,14 @@ API Token Setup
 
 <img width="803" height="437" alt="image" src="https://github.com/user-attachments/assets/466bd36a-fd14-4380-b04b-d0f6522df449" />
 
+Custom Roles
+
+In case you need more permissions (for ex: listing okta admins) in addition to the read-only administrator role, you can create custom roles
+
+Navigate to Admin Console -> Security -> Administrators -> Roles -> create new role
+
+<img width="1103" height="497" alt="image" src="https://github.com/user-attachments/assets/378be975-4787-4c0a-84fd-a5c2d6015df1" />
+
+Then select the necessary permissions and click "Save Role"
+
+<img width="673" height="588" alt="image" src="https://github.com/user-attachments/assets/28d632cb-3d2e-4aee-8d96-e5245c717a78" />
