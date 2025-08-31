@@ -13,3 +13,8 @@ API Token Setup
 2. Navigate to Security -> API - Tokens -> Create token
 
 <img width="805" height="447" alt="image" src="https://github.com/user-attachments/assets/724a1688-4202-4f70-9c39-1bf490bdc14f" />
+
+3. Give the token a name and WE HIGHLY REOCMMEND you to restrict it to an IP or zone
+
+<img width="803" height="437" alt="image" src="https://github.com/user-attachments/assets/466bd36a-fd14-4380-b04b-d0f6522df449" />
+
