@@ -48,6 +48,19 @@ By default, we encourage you to select all scopes that end with ".read"
 
 <img width="880" height="648" alt="image" src="https://github.com/user-attachments/assets/e96b034e-23d2-49d7-9ce0-b437c93ec49b" />
 
+next, click on "Admin Roles" tab and assign the "read-only Administrator" role to start:
+
+<img width="808" height="522" alt="image" src="https://github.com/user-attachments/assets/39e09ebd-9ae7-47c2-ab7c-7001d33b6df7" />
+
+Finally click on Application Rate Limits tab and set the appropriate rate Limits:
+
+<img width="1091" height="632" alt="image" src="https://github.com/user-attachments/assets/aa05d368-1750-4351-93a8-59790b9363d0" />
+
+Set the appropriate rate limits. This is IMPORTANT because this decides the OKTA_CONCURRENT_VALUE limit in the configuration
+Refer to this table to see how the AP rate limit affects the CONCURRENT_LIMIT value:
+https://github.com/fctr-id/okta-ai-agent?tab=readme-ov-file#-optimal-api-settings-for-maximum-sync-speed-
+
+<img width="1078" height="632" alt="image" src="https://github.com/user-attachments/assets/f1c9c0f6-c4ad-413b-a16d-d092016493d6" />
 
 ## API Token Setup
 
