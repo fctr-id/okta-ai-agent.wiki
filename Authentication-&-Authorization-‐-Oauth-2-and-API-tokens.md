@@ -42,6 +42,11 @@ In the bottm section, select 'PEM' and copy the key to clipboard
 This is the value you will need to provide to the OKTA_OAUTH2_PRIVATE_KEY_PEM variable in .env file
 <img width="887" height="709" alt="image" src="https://github.com/user-attachments/assets/ccf38df9-8d2e-47dd-89c6-09272105f764" />
 
+Next, click on the Okta API Scopes tab and then click grant on all the ".read" scopes. If you know what you will be working with then you can grant only those specific scopes.
+
+By default, we encourage you to select all scopes that end with ".read"
+
+<img width="880" height="648" alt="image" src="https://github.com/user-attachments/assets/e96b034e-23d2-49d7-9ce0-b437c93ec49b" />
 
 
 ## API Token Setup
