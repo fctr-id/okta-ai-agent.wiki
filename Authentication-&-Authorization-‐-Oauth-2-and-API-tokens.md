@@ -20,6 +20,30 @@ Tako v1.25 and above supports two types of token mechanisms for secure authentic
 
 ---
 
+##OAuth 2.0 (Recommended by Okta)
+
+1. Navigate to Admin Consoe -> Applicatiosn -> 'Create App Integration' -> 'API Services'
+
+<img width="995" height="569" alt="image" src="https://github.com/user-attachments/assets/c5895e0c-9a10-43bd-b091-6542100fabca" />
+
+2. Give it a name 'Tako API Oauth2' and save
+
+3. On the General Tab, Click EDIT button in 'Client Credentials' section
+   - Select 'Public key / Private Key'
+   - Select 'Save keys in Okta'
+   - Then click on 'Add Key Button'
+
+<img width="898" height="630" alt="image" src="https://github.com/user-attachments/assets/4012bf64-9db7-44d8-996e-6223e40a7509" />
+
+Click on 'generate new key'
+In the bottm section, select 'PEM' and copy the key to clipboard
+
+
+This is the value you will need to provide to the OKTA_OAUTH2_PRIVATE_KEY_PEM variable in .env file
+<img width="887" height="709" alt="image" src="https://github.com/user-attachments/assets/ccf38df9-8d2e-47dd-89c6-09272105f764" />
+
+
+
 ## API Token Setup
 
 ### Creating API Tokens
