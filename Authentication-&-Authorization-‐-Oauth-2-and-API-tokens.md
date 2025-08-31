@@ -5,62 +5,98 @@ Tako v1.25 and above supports two types of token mechanisms for secure authentic
 ## Table of Contents
 
 - [Overview](#overview)
+- [OAuth 2.0 Setup (Recommended)](#oauth-20-setup-recommended)
+  - [Creating OAuth 2.0 Application](#creating-oauth-20-application)
+  - [Private Key Configuration](#private-key-configuration)
+  - [API Scopes Configuration](#api-scopes-configuration)
+  - [Admin Roles Assignment](#admin-roles-assignment)
+  - [Rate Limits Configuration](#rate-limits-configuration)
 - [API Token Setup](#api-token-setup)
   - [Creating API Tokens](#creating-api-tokens)
   - [Security Recommendations](#security-recommendations)
   - [Custom Roles Configuration](#custom-roles-configuration)
-- [OAuth 2.0 Setup](#oauth-20-setup)
+  - [API Token Rate Limits](#api-token-rate-limits)
 - [Best Practices](#best-practices)
+- [Troubleshooting](#troubleshooting)
 
 ## Overview
 
 **Authentication Methods:**
-1. **API Tokens** - Simple token-based authentication
-2. **OAuth 2.0 Tokens** - Modern OAuth 2.0 flow with enhanced security
+1. 🔐 **OAuth 2.0 Tokens** - Modern OAuth 2.0 flow with enhanced security *(Recommended)*
+2. 🔑 **API Tokens** - Simple token-based authentication
+
+> **💡 Recommendation**: Use OAuth 2.0 for production environments as it provides better security, audit trails, and granular permissions.
 
 ---
 
-##OAuth 2.0 (Recommended by Okta)
+## OAuth 2.0 Setup (Recommended)
 
-1. Navigate to Admin Consoe -> Applicatiosn -> 'Create App Integration' -> 'API Services'
+OAuth 2.0 provides enhanced security with private key authentication and granular scope-based permissions.
 
-<img width="995" height="569" alt="image" src="https://github.com/user-attachments/assets/c5895e0c-9a10-43bd-b091-6542100fabca" />
+### Creating OAuth 2.0 Application
 
-2. Give it a name 'Tako API Oauth2' and save
+#### Step 1: Create API Services Application
+1. Navigate to **Admin Console → Applications → Create App Integration**
+2. Select **API Services**
 
-3. On the General Tab, Click EDIT button in 'Client Credentials' section
-   - Select 'Public key / Private Key'
-   - Select 'Save keys in Okta'
-   - Then click on 'Add Key Button'
+<img width="800" height="450" alt="Create OAuth2 API Services Application" src="https://github.com/user-attachments/assets/c5895e0c-9a10-43bd-b091-6542100fabca" />
 
-<img width="898" height="630" alt="image" src="https://github.com/user-attachments/assets/4012bf64-9db7-44d8-996e-6223e40a7509" />
+#### Step 2: Configure Application Name
+1. Give it a descriptive name like **"Tako API OAuth2"**
+2. Click **Save** to create the application
 
-Click on 'generate new key'
-In the bottm section, select 'PEM' and copy the key to clipboard
+### Private Key Configuration
 
+#### Step 3: Configure Client Credentials
+1. On the **General Tab**, click **EDIT** button in the **Client Credentials** section
+2. Select **Public key / Private Key**
+3. Select **Save keys in Okta**
+4. Click on **Add Key** button
 
-This is the value you will need to provide to the OKTA_OAUTH2_PRIVATE_KEY_PEM variable in .env file
-<img width="887" height="709" alt="image" src="https://github.com/user-attachments/assets/ccf38df9-8d2e-47dd-89c6-09272105f764" />
+<img width="800" height="450" alt="OAuth2 Client Credentials Configuration" src="https://github.com/user-attachments/assets/4012bf64-9db7-44d8-996e-6223e40a7509" />
 
-Next, click on the Okta API Scopes tab and then click grant on all the ".read" scopes. If you know what you will be working with then you can grant only those specific scopes.
+#### Step 4: Generate Private Key
+1. Click on **Generate new key**
+2. In the bottom section, select **PEM** format
+3. Copy the generated private key to clipboard
 
-By default, we encourage you to select all scopes that end with ".read"
+> ⚠️ **Important**: This private key value goes into the `OKTA_OAUTH2_PRIVATE_KEY_PEM` variable in your `.env` file
 
-<img width="880" height="648" alt="image" src="https://github.com/user-attachments/assets/e96b034e-23d2-49d7-9ce0-b437c93ec49b" />
+<img width="800" height="450" alt="Generate OAuth2 Private Key" src="https://github.com/user-attachments/assets/ccf38df9-8d2e-47dd-89c6-09272105f764" />
 
-next, click on "Admin Roles" tab and assign the "read-only Administrator" role to start:
+### API Scopes Configuration
 
-<img width="808" height="522" alt="image" src="https://github.com/user-attachments/assets/39e09ebd-9ae7-47c2-ab7c-7001d33b6df7" />
+#### Step 5: Grant API Scopes
+1. Click on the **Okta API Scopes** tab
+2. Click **Grant** on all scopes ending with **".read"**
+3. For enhanced security, grant only specific scopes you need
 
-Finally click on Application Rate Limits tab and set the appropriate rate Limits:
+> 📋 **Best Practice**: By default, select all scopes that end with **".read"** for comprehensive read-only access
 
-<img width="1091" height="632" alt="image" src="https://github.com/user-attachments/assets/aa05d368-1750-4351-93a8-59790b9363d0" />
+<img width="800" height="450" alt="OAuth2 API Scopes Configuration" src="https://github.com/user-attachments/assets/e96b034e-23d2-49d7-9ce0-b437c93ec49b" />
 
-Set the appropriate rate limits. This is IMPORTANT because this decides the OKTA_CONCURRENT_VALUE limit in the configuration
-Refer to this table to see how the AP rate limit affects the CONCURRENT_LIMIT value:
-https://github.com/fctr-id/okta-ai-agent?tab=readme-ov-file#-optimal-api-settings-for-maximum-sync-speed-
+### Admin Roles Assignment
 
-<img width="1078" height="632" alt="image" src="https://github.com/user-attachments/assets/f1c9c0f6-c4ad-413b-a16d-d092016493d6" />
+#### Step 6: Assign Administrative Role
+1. Click on **Admin Roles** tab
+2. Assign the **Read-only Administrator** role to start
+3. Add additional custom roles as needed
+
+<img width="800" height="450" alt="OAuth2 Admin Roles Assignment" src="https://github.com/user-attachments/assets/39e09ebd-9ae7-47c2-ab7c-7001d33b6df7" />
+
+### Rate Limits Configuration
+
+#### Step 7: Configure Application Rate Limits
+1. Click on **Application Rate Limits** tab
+2. Set appropriate rate limits based on your usage requirements
+
+<img width="800" height="450" alt="OAuth2 Application Rate Limits" src="https://github.com/user-attachments/assets/aa05d368-1750-4351-93a8-59790b9363d0" />
+
+> ⚠️ **Critical**: Rate limits determine the `OKTA_CONCURRENT_VALUE` in your configuration. Refer to the [optimal API settings guide](https://github.com/fctr-id/okta-ai-agent?tab=readme-ov-file#-optimal-api-settings-for-maximum-sync-speed-) for concurrent limit values.
+
+<img width="800" height="450" alt="Rate Limits Configuration Table" src="https://github.com/user-attachments/assets/f1c9c0f6-c4ad-413b-a16d-d092016493d6" />
+
+---
 
 ## API Token Setup
 
