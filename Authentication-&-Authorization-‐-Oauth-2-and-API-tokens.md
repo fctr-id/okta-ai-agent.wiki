@@ -53,7 +53,7 @@ OAuth 2.0 provides enhanced security with private key authentication and granula
 3. Select **Save keys in Okta**
 4. Click on **Add Key** button
 
-<img width="800" height="450" alt="OAuth2 Client Credentials Configuration" src="https://github.com/user-attachments/assets/4012bf64-9db7-44d8-996e-6223e40a7509" />
+<img width="700" height="500" alt="OAuth2 Client Credentials Configuration" src="https://github.com/user-attachments/assets/4012bf64-9db7-44d8-996e-6223e40a7509" />
 
 #### Step 4: Generate Private Key
 1. Click on **Generate new key**
@@ -62,7 +62,7 @@ OAuth 2.0 provides enhanced security with private key authentication and granula
 
 > ⚠️ **Important**: This private key value goes into the `OKTA_OAUTH2_PRIVATE_KEY_PEM` variable in your `.env` file
 
-<img width="800" height="450" alt="Generate OAuth2 Private Key" src="https://github.com/user-attachments/assets/ccf38df9-8d2e-47dd-89c6-09272105f764" />
+<img width="700" height="500" alt="Generate OAuth2 Private Key" src="https://github.com/user-attachments/assets/ccf38df9-8d2e-47dd-89c6-09272105f764" />
 
 ### API Scopes Configuration
 
@@ -73,7 +73,7 @@ OAuth 2.0 provides enhanced security with private key authentication and granula
 
 > 📋 **Best Practice**: By default, select all scopes that end with **".read"** for comprehensive read-only access
 
-<img width="800" height="450" alt="OAuth2 API Scopes Configuration" src="https://github.com/user-attachments/assets/e96b034e-23d2-49d7-9ce0-b437c93ec49b" />
+<img width="700" height="500" alt="OAuth2 API Scopes Configuration" src="https://github.com/user-attachments/assets/e96b034e-23d2-49d7-9ce0-b437c93ec49b" />
 
 ### Admin Roles Assignment
 
@@ -82,7 +82,7 @@ OAuth 2.0 provides enhanced security with private key authentication and granula
 2. Assign the **Read-only Administrator** role to start
 3. Add additional custom roles as needed
 
-<img width="800" height="450" alt="OAuth2 Admin Roles Assignment" src="https://github.com/user-attachments/assets/39e09ebd-9ae7-47c2-ab7c-7001d33b6df7" />
+<img width="700" height="500" alt="OAuth2 Admin Roles Assignment" src="https://github.com/user-attachments/assets/39e09ebd-9ae7-47c2-ab7c-7001d33b6df7" />
 
 ### Rate Limits Configuration
 
@@ -90,11 +90,11 @@ OAuth 2.0 provides enhanced security with private key authentication and granula
 1. Click on **Application Rate Limits** tab
 2. Set appropriate rate limits based on your usage requirements
 
-<img width="800" height="450" alt="OAuth2 Application Rate Limits" src="https://github.com/user-attachments/assets/aa05d368-1750-4351-93a8-59790b9363d0" />
+<img width="700" height="450" alt="OAuth2 Application Rate Limits" src="https://github.com/user-attachments/assets/aa05d368-1750-4351-93a8-59790b9363d0" />
 
 > ⚠️ **Critical**: Rate limits determine the `OKTA_CONCURRENT_VALUE` in your configuration. Refer to the [optimal API settings guide](https://github.com/fctr-id/okta-ai-agent?tab=readme-ov-file#-optimal-api-settings-for-maximum-sync-speed-) for concurrent limit values.
 
-<img width="800" height="450" alt="Rate Limits Configuration Table" src="https://github.com/user-attachments/assets/f1c9c0f6-c4ad-413b-a16d-d092016493d6" />
+<img width="700" height="450" alt="Rate Limits Configuration Table" src="https://github.com/user-attachments/assets/f1c9c0f6-c4ad-413b-a16d-d092016493d6" />
 
 ---
 
@@ -139,13 +139,13 @@ For scenarios requiring additional permissions beyond the read-only administrato
 1. Select the necessary permissions based on your requirements
 2. Click **Save Role** to finalize the configuration
 
-<img width="800" height="450" alt="Role Permissions Configuration" src="https://github.com/user-attachments/assets/28d632cb-3d2e-4aee-8d96-e5245c717a78" />
+<img width="600" height="400" alt="Role Permissions Configuration" src="https://github.com/user-attachments/assets/28d632cb-3d2e-4aee-8d96-e5245c717a78" />
 
 ### Step 3: Create Resource Set
 1. Create a resource set for **Identity and Access Management** resources
 2. Define the scope of resources this role can access
 
-<img width="800" height="450" alt="Resource Set Configuration" src="https://github.com/user-attachments/assets/e8fa67d7-f63d-4d61-9a51-b840d73237a0" />
+<img width="600" height="400" alt="Resource Set Configuration" src="https://github.com/user-attachments/assets/e8fa67d7-f63d-4d61-9a51-b840d73237a0" />
 
 ### Step 4: Assign Role and Resource Set
 Finally, assign both the custom role and resource set to the user or service account that will be used to create the API token.
@@ -161,22 +161,12 @@ https://github.com/fctr-id/okta-ai-agent?tab=readme-ov-file#-optimal-api-setting
 
 <img width="1078" height="632" alt="image" src="https://github.com/user-attachments/assets/f1c9c0f6-c4ad-413b-a16d-d092016493d6" />
 
----
 
-## OAuth 2.0 Setup
-
-> 📝 **Note**: OAuth 2.0 setup documentation is coming soon. This method provides enhanced security features including:
-> - Token refresh capabilities
-> - Granular scope-based permissions
-> - Better audit trail
-> - Industry-standard security practices
-
----
 
 ## Best Practices
 
 ### Security Guidelines
-- 🔐 **Use OAuth 2.0** when possible for enhanced security
+- 🔐 **Use OAuth 2.0** when possible, for enhanced security
 - 🛡️ **Implement IP restrictions** for all API tokens
 - 🔄 **Rotate tokens regularly** (recommended: every 90 days)
 - 📊 **Monitor token usage** through audit logs
