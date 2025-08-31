@@ -29,3 +29,12 @@ Navigate to Admin Console -> Security -> Administrators -> Roles -> create new r
 Then select the necessary permissions and click "Save Role"
 
 <img width="673" height="588" alt="image" src="https://github.com/user-attachments/assets/28d632cb-3d2e-4aee-8d96-e5245c717a78" />
+
+Next, create a resource set and assign Identity and access management resources
+
+<img width="736" height="434" alt="image" src="https://github.com/user-attachments/assets/e8fa67d7-f63d-4d61-9a51-b840d73237a0" />
+
+Finally, assign both the custom role and resource set to the user/service account used to create the API token
+<img width="1067" height="457" alt="image" src="https://github.com/user-attachments/assets/f118ead3-17dc-4f26-bf55-c6eb7c7a7cf2" />
+
+
