@@ -1,5 +1,5 @@
 <div align="center">
-<a href="https://fctr.io"><img src="https://fctr.io/images/fctr-fid-logo-wordmark-dark-mode.svg" width="96"></a>
+<a href="https://fctr.io"><img src="https://fctr.io/images/fctr-fid-logo-wordmark-dark-mode.svg" width="200"></a>
 </div>
 
 # Tako AI Agent Installation Guide
