@@ -6,7 +6,7 @@
 
 *Complete setup instructions for cloning and running Tako from source*
 
-**Version: 1.1-beta**
+**Version: 2.0-beta**
 
 > **ℹ️ Note:** This guide is for users who want to clone and run Tako from source. 
 > For the easiest setup experience, we recommend using our [Docker installation](#option-2-docker-installation) instead.
@@ -29,6 +29,8 @@
 Before you begin installation, ensure you have the following:
 
 * 🐍 **Python 3.12+** - Tako requires Python 3.12 or newer
+* 🔧 **Git Client** - Required for cloning the repository
+* 📦 **Node.js 18+** - Required for building the frontend interface
 * 🏢 **Okta tenant with admin access** - You'll need superadmin privileges to generate an API token
 * 🤖 **Access to an AI provider** - You'll need at least one of the following:
   * Google Vertex AI
@@ -38,7 +40,6 @@ Before you begin installation, ensure you have the following:
   * AWS Bedrock
   * Local Ollama
   * OpenAI-compatible providers (Fireworks AI, OpenRouter, etc.)
-* 📦 **Node.js 18+** - Required for building the frontend interface
 
 ### Option 1: Standard Installation (Clone from Source)
 
