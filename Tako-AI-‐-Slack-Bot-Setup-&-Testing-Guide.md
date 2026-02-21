@@ -1,4 +1,3 @@
-# TakoAI Slack Bot — Setup Guide
 
 This guide walks you through connecting TakoAI to your Slack workspace so your team can query Okta data directly from Slack using `/tako`.
 
