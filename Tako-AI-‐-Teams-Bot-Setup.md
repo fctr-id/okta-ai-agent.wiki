@@ -153,18 +153,28 @@ Run **one API worker and one replica** for this initial integration. Keep the da
 
 ## Part 5 — Build and install the Teams package
 
-Teams accepts a **ZIP containing `manifest.json` and two PNG icons**, not XML. The repository's **`teams-app` folder** bundles the template, icons, and build script. From the repository root, run:
+Teams accepts a **ZIP containing `manifest.json` and two PNG icons**, not XML.
+
+**Script location:** `<repository-root>/scripts/build_teams_package.py`. The repository root is the `okta-ai-agent` folder you cloned, containing `main.py` and `requirements.txt`. The builder uses the template and icons in `<repository-root>/teams-app/`; keep that folder in place.
+
+Open a terminal in the repository root and run:
 
 ```console
-python teams-app/build.py
+python scripts/build_teams_package.py
 ```
 
-Enter your **Entra Application (client) ID** when prompted. The script creates `teams-app/output/Tako-AI-Teams-<client-id>.zip` and prints its full path and upload instructions. Only Python is needed; there are no additional builder dependencies. You can also copy the whole folder elsewhere and run `python build.py` inside it.
+If your terminal is already inside `<repository-root>/scripts/`, run this instead:
+
+```console
+python build_teams_package.py
+```
+
+Enter your **Entra Application (client) ID** when prompted. From either location, the script creates `<repository-root>/teams-app/output/Tako-AI-Teams-<client-id>.zip` and prints its full path and upload instructions. Only Python is needed; there are no additional builder dependencies. You can also copy the whole folder elsewhere and run `python build.py` inside it.
 
 For an unattended build or a custom destination, use:
 
 ```console
-python teams-app/build.py --client-id YOUR-CLIENT-GUID --output path/to/Tako-AI-Teams.zip
+python scripts/build_teams_package.py --client-id YOUR-CLIENT-GUID --output path/to/Tako-AI-Teams.zip
 ```
 
 When upgrading an app that used a custom Teams app ID, pass `--app-id YOUR-EXISTING-TEAMS-APP-GUID` as well. The builder otherwise derives a stable Teams app ID from your client ID.
